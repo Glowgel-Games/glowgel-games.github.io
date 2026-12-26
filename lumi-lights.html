@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumi Lights, a browser puzzle game by Glowgel Games</title>
+<meta name="description" content="Lumi Lights is a puzzle game for the browser with 15 kinds of puzzles. The kind changes from level to level.">
+<meta property="og:title" content="Lumi Lights, a browser puzzle game by Glowgel Games">
+<meta property="og:description" content="Lumi Lights is a puzzle game for the browser with 15 kinds of puzzles. The kind changes from level to level.">
+<meta property="og:image" content="https://glowgel-games.github.io/img/share.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#play">Skip to the game</a>
+<header class="top over"><div class="wrap"><a class="home" href="./"><img src="img/logo-dark.webp" width="560" height="270" alt="Glowgel Games, home"></a><nav aria-label="Main"><ul><li class="small"><a href="./#games">Games</a></li><li><a href="lumi-lights.html" aria-current=page>Lumi Lights</a></li><li><a href="aero-sky-resort.html">Aero Sky Resort</a></li><li><a href="./#follow">Follow</a></li></ul></nav></div></header>
+<main>
+<section class="scene dusk"><picture><source media="(max-width:1000px)" srcset="img/lumi-hero-phone.webp" width="1000" height="875"><img src="img/lumi-hero.webp" width="2400" height="1350" alt="Plips sit together on evening clouds" fetchpriority=high></picture><div class="wrap"><h1>Lumi Lights</h1><p class="lead">A puzzle game for the browser. There are 15 kinds of puzzles, and the kind changes from level to level.</p><div class="acts"><a class="btn main" href="#play" data-play>Play in the browser</a></div></div></section>
+<section class="band" id="play"><div class="wrap">
+  <div class="intro"><h2>Play it here</h2><p>It is free and has no ads. Your progress is saved in this browser.</p></div>
+  <div class="player" id="player"><img src="video/lumi-lights.jpg" width="1280" height="720" alt="A board of colored Plips in Lumi Lights"><button class="btn main" data-play>Play Lumi Lights</button></div>
+  <div class="under"><p class="note">The other pictures on this page are artwork.</p><a href="play/">Open the game on its own page</a></div>
+</div></section>
+<section class="plain"><div class="wrap">
+  <div class="intro"><h2>15 kinds of puzzles</h2><p>Pop, Match, Tiles, Bubbles, Sudoku, Jam, Sort, Pixel, Drop, Merge, Pins, Hexa, Loop, Blocks and Park.</p></div>
+  <div class="cards three"><figure><img src="img/p-tiles.webp" width="900" height="900" alt="White tiles with Plip faces, stacked and in a group of three" loading=lazy><figcaption><h3>Tiles</h3><p>Clear the pile, three of the same at a time.</p></figcaption></figure><figure><img src="img/p-tubes.webp" width="900" height="900" alt="A pink Plip points at glass tubes with colored balls" loading=lazy><figcaption><h3>Sort</h3><p>One color for every tube.</p></figcaption></figure><figure><img src="img/p-blocks.webp" width="900" height="900" alt="A yellow star Plip carries the last piece of a puzzle" loading=lazy><figcaption><h3>Blocks</h3><p>Fill the lines without getting stuck.</p></figcaption></figure></div>
+</div></section>
+<section class="band"><div class="wrap make">
+  <div class="pic"><img src="img/wardrobe.webp" width="1500" height="1000" alt="Four Plips: one with headphones, one with a wizard hat, one with a crown and one with a party hat" loading=lazy></div>
+  <div><h2>Dress your Plip</h2><p>It stands next to every level and wears what you pick, from headphones to a wizard hat.</p></div>
+</div></section>
+<section class="plain"><div class="wrap">
+  <h2>Good to know</h2>
+  <ul class="facts"><li><img src="img/i-browser.webp" width="256" height="256" alt="" loading=lazy><h3>On a computer</h3><p>Runs in the browser, with a mouse</p></li><li><img src="img/i-phone.webp" width="256" height="256" alt="" loading=lazy><h3>On a phone</h3><p>Fits an upright screen, with touch</p></li><li><img src="img/i-languages.webp" width="256" height="256" alt="" loading=lazy><h3>Over 30 languages</h3><p>You can change it in the settings</p></li></ul>
+</div></section>
+<section class="row-pic"><img src="img/lumi-row.webp" width="2000" height="712" alt="Six Plips in a row: a drop, a star, one with leaves, a leaf, a crystal and a cloud" loading=lazy></section>
+<section class="band follow"><div class="wrap"><h2>Follow our games</h2><div class="row"><h3>Glowgel Games</h3><p>Everything we make</p><ul><li><a href="https://www.youtube.com/@glowgelgames">YouTube</a></li><li><a href="https://www.instagram.com/glowgelgames/">Instagram</a></li><li><a href="https://www.tiktok.com/@glowgelgames">TikTok</a></li><li><a href="https://www.facebook.com/profile.php?id=61597697987734">Facebook</a></li><li><a href="https://space.bilibili.com/3747603713886570">Bilibili</a></li></ul></div></div></section>
+</main>
+<footer><div class="wrap"><span>Glowgel Games</span><span>Contact: <a href="mailto:glowgelgames@gmail.com">glowgelgames@gmail.com</a></span><a href="privacy.html">Privacy</a><span>Not affiliated with Roblox Corporation</span></div></footer>
+<script>
+// The game loads only when somebody presses play. On phones it opens on its own page, so it can use the whole screen.
+const box=document.getElementById('player'),small=matchMedia('(max-width:820px),(pointer:coarse)');
+document.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',e=>{
+  e.preventDefault();
+  if(small.matches){location.href='play/';return}
+  box.scrollIntoView({block:'center'});
+  if(box.querySelector('iframe'))return;
+  const f=document.createElement('iframe');f.src='play/';f.title='Lumi Lights';f.allow='fullscreen; autoplay; gamepad';f.allowFullscreen=true;
+  box.replaceChildren(f);f.addEventListener('load',()=>f.focus());
+}));
+</script>
+</body></html>

@@ -1,0 +1,10 @@
+old_*/
+.env
+.env.*
+*.pem
+*.key
+*.zip
+Thumbs.db
+desktop.ini
+.DS_Store
+node_modules/
