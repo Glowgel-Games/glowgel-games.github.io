@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#14104a">
 <title>Lumi Lights</title>
+<link rel="icon" href="../img/icon.png">
 <style>
   html, body { margin: 0; height: 100%; background: #14104a; overflow: hidden; touch-action: none;
     user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -17,10 +18,15 @@
   #boot .bar i { display: block; width: 40%; height: 100%; border-radius: 4px; background: #7fd8ff; animation: boot 1s ease-in-out infinite alternate; }
   @keyframes boot { from { margin-left: 0 } to { margin-left: 60% } }
 </style>
+<script>
+// The web host sometimes answers "try again" for a picture. Ask up to three more times before the game hears about it.
+(()=>{const I=window.Image;window.Image=function(w,h){const i=new I(w,h);let n=0;i.addEventListener('error',e=>{const u=i.src;if(!u||n>=3||u.startsWith('data:')||u.startsWith('blob:'))return;e.stopImmediatePropagation();n++;setTimeout(()=>{i.src=u.split('?')[0]+'?again='+n},400*n)});return i};window.Image.prototype=I.prototype})();
+</script>
   <script type="module" crossorigin src="./assets/index-DepZ8-Zh.js"></script>
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="boot"><div class="logo-slot"></div><div class="bar"><i></i></div></div>
+<div id="boot"><div class="logo-slot"></div><div class="bar"><i></i></div></div>
+
 </body>
 </html>
